@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="mb-4">
+    <a href="/" class="btn btn-secondary me-1">All</a>
+    <!-- Loop through categories and create buttons for each one -->
+    {% for category in categories %}
+        <a href="/?category={{ category }}" 
+        class="btn me-1 {% if selected_category == category %}btn-primary{% else %}btn-outline-primary{% endif %}">
+            {{ category }}
+        </a>
+    {% endfor %}
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <!-- Loop through promotions and create a card for each to display on the page. Cards developed with assistance from Claude (Anthropic) for better visualization -->
+        {% for promotion in promotions %}
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ promotion.store }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ promotion.bank }}</h6>
+                    <p class="card-text">{{ promotion.description }}</p>
+                    <a href="{{ promotion.url }}" target="_blank" class="btn btn-sm btn-outline-primary">See more</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">{{ promotion.category }}</small>
+                    <span class="badge bg-success">{{ promotion.discount }}</span>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endblock %}
